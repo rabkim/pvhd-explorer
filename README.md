@@ -1,5 +1,7 @@
 # pVHD Explorer
 
+[Предлагаемая дорожная карта до 1.0](ROADMAP.md)
+
 Read-only file browser for selected Paragon pVHD backups. Browse Linux files and export individual directories without starting the backed-up OS. Windows desktop UI in Russian, cross-platform command line in English. Independent project, unaffiliated with Paragon Software.
 
 ## Быстрый старт
