@@ -46,7 +46,12 @@ class ReaderTests(unittest.TestCase):
         with tarfile.open(out / "Files.tar") as t:
             self.assertEqual(t.extractfile("demo/File/note.txt").read(), b"child")
             self.assertEqual(t.extractfile("demo/file").read(), b"short file")
-            self.assertTrue(t.getmember("demo/link").islnk())
+            # Equal inode numbers can be visited in either order.
+            pair = [t.getmember(name) for name in ("demo/file", "demo/link")]
+            regular, link = sorted(pair, key=lambda member: member.islnk())
+            self.assertTrue(regular.isfile())
+            self.assertTrue(link.islnk())
+            self.assertEqual(link.linkname, regular.name)
             self.assertEqual(t.extractfile("demo/link").read(), b"short file")
             self.assertEqual(t.extractfile("demo/данные.txt").read(), binary())
             self.assertEqual(t.extractfile("demo/.hidden").read(), b"config")
